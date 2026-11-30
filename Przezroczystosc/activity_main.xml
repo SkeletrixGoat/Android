@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- ZAD 1 -->
+
+        <TextView
+            android:id="@+id/tvNapis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Przezroczysty napis"
+            android:textAlignment="center"
+            android:background="#FF010101"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp" />
+
+        <SeekBar
+            android:id="@+id/seekAlpha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="100" />
+
+        <TextView
+            android:id="@+id/tvInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="100%"
+            android:textAlignment="center" />
+
+
+        <!-- ZAD 2 -->
+
+        <View
+            android:id="@+id/kwadrat"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:background="#AA00BB" />
+
+        <TextView
+            android:id="@+id/tvKwadratInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="100%"
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/dodaj10"
+            android:text="+10%"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/odejmij10"
+            android:text="-10%"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+
+        <!-- ZAD 3 -->
+
+        <LinearLayout
+            android:id="@+id/panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="#FF121212">
+
+            <TextView
+                android:id="@+id/tvPanelTekst"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Przykładowy tekst panelu"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textAlignment="center" />
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Przycisk w panelu" />
+
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/radioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbTlo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Tylko tło" />
+
+            <RadioButton
+                android:id="@+id/rbTekst"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tylko tekst" />
+
+            <RadioButton
+                android:id="@+id/rbCaly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cały panel" />
+
+        </RadioGroup>
+
+        <SeekBar
+            android:id="@+id/seekPanelAlpha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="100" />
+
+        <TextView
+            android:id="@+id/tvPanelInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="100%"
+            android:textAlignment="center" />
+
+    </LinearLayout>
+</FrameLayout>
