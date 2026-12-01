@@ -1,0 +1,54 @@
+
+#include <iostream>
+using namespace std;
+
+class Tablica {
+public:
+    int* tab = new int[10];
+
+    void wczytajDane() {
+        cout << "Podaj 10 liczb:" << endl;
+
+        for (int i = 0; i < 10; i++) {
+            cout << "Podaj liczbe: ";
+            cin >> tab[i];
+        }
+    }
+
+    void sortowanie() {
+        int pomocnicza;
+
+        for (int i = 0; i < 10; i++) {
+            for (int j = i + 1; j < 10; j++) {
+
+                if (tab[i] > tab[j]) {
+                    pomocnicza = tab[i];
+                    tab[i] = tab[j];
+                    tab[j] = pomocnicza;
+                }
+
+            }
+        }
+    }
+
+    void wyswietl() {
+        cout << "Posortowana tablica:" << endl;
+
+        for (int i = 0; i < 10; i++) {
+            cout << tab[i] << " ";
+        }
+
+        cout << endl;
+    }
+
+};
+
+int main() {
+    Tablica t;
+
+    t.wczytajDane();
+    t.sortowanie();
+    t.wyswietl();
+
+    return 0;
+}
