@@ -15,9 +15,16 @@ import androidx.core.graphics.ColorUtils;         // setAlphaComponent(): podmia
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final int BASE_COLOR = Color.parseColor("#FFFFFF");
-    private static final int KWADRAT_BASE_COLOR = Color.parseColor("#AA00BB");
-    private static final int PANEL_BASE_COLOR = Color.parseColor("#FF121212");
+    // --------------------------------------------------------
+    // KOLOR BAZOWY
+    // static final = stała wspólna dla całej klasy, której nie można zmienić.
+    // Color.parseColor("#FFFFFFFF") zamienia tekst #AARRGGBB na liczbę int (format ARGB):
+    //   FF = alfa 255 (100% krycia), FF FF FF = biały.
+    // Od tego koloru liczymy procenty: 100% = alfa 255, 50% = alfa 127, 0% = alfa 0.
+    // --------------------------------------------------------
+    private static final int biały = Color.parseColor("#FFFFFF");
+    private static final int kolorPanelu = Color.parseColor("#FF121212");
+    private static final int kolorTekstuPanelu = Color.parseColor("#FF00FF00");
 
     // ZAD 1
     private TextView tvNapis;
@@ -52,9 +59,7 @@ public class MainActivity extends AppCompatActivity {
         seekAlpha.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
                     applyAlpha(progress);
-                }
             }
 
             @Override
@@ -72,24 +77,30 @@ public class MainActivity extends AppCompatActivity {
         tvKwadratInfo = findViewById(R.id.tvKwadratInfo);
 
         dodaj10.setOnClickListener(v -> {
+            // Ograniczamy wartość do zakresu 0-100:
+            // Math.min() wybiera mniejsza z dwoch wartosci
+            //   Math.min(100, ...) = nie więcej niż 100
+            //   Math.max(0, ...)       = nie mniej niż 0
             kwadratAlpha = Math.min(100, kwadratAlpha + 10);
-            kwadrat.setAlpha(kwadratAlpha / 100f);
+            float pomocnicza = kwadratAlpha / 100f;
+            kwadrat.setAlpha(pomocnicza);
             tvKwadratInfo.setText(kwadratAlpha + "%");
         });
 
         odejmij10.setOnClickListener(v -> {
             kwadratAlpha = Math.max(0, kwadratAlpha - 10);
-            kwadrat.setAlpha(kwadratAlpha / 100f);
+            float pomocnicza = kwadratAlpha / 100f;
+            kwadrat.setAlpha(pomocnicza);
             tvKwadratInfo.setText(kwadratAlpha + "%");
         });
 
 
         // ZAD 3
-        panel = findViewById(R.id.panel);
         tvPanelTekst = findViewById(R.id.tvPanelTekst);
         radioGroup = findViewById(R.id.radioGroup);
         seekPanelAlpha = findViewById(R.id.seekPanelAlpha);
         tvPanelInfo = findViewById(R.id.tvPanelInfo);
+        panel = findViewById(R.id.panel);
 
         radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             applyPanelAlpha(seekPanelAlpha.getProgress());
@@ -116,8 +127,16 @@ public class MainActivity extends AppCompatActivity {
 
     // ZAD 1
     private void applyAlpha(int percent) {
-        int alpha = Color.alpha(BASE_COLOR) * percent / 100;
-        tvNapis.setTextColor(ColorUtils.setAlphaComponent(BASE_COLOR, alpha));
+        // ---- Obliczenie alfy ----
+        // Color.alpha(bialy) wyciąga kanał alfa z koloru bazowego (tu 255).
+        // Skalujemy go przez percent / 100:
+        //   100% daje 255, 50% daje 127, 0% daje 0.
+        // KOLEJNOŚĆ MA ZNACZENIE: najpierw mnożymy, potem dzielimy.
+        // Zapis percent / 100 * 255 byłby błędny, bo dzielenie liczb całkowitych
+        // dałoby 0 (dla percent poniżej 100) i napis zawsze by znikał.
+        // Wynik zawsze mieści się w 0-255, więc setAlphaComponent nie rzuci wyjątku.
+        int alpha = Color.alpha(biały) * percent / 100;
+        tvNapis.setTextColor(ColorUtils.setAlphaComponent(biały, alpha));
         tvInfo.setText(percent + "%");
     }
 
@@ -125,22 +144,21 @@ public class MainActivity extends AppCompatActivity {
     // ZAD 3
     private void applyPanelAlpha(int percent) {
 
-        int alpha = Color.alpha(PANEL_BASE_COLOR) * percent / 100;
+        int alpha = Color.alpha(kolorPanelu) * percent / 100;
 
         // Przywracamy pełne krycie poprzednich elementów.
         panel.setAlpha(1f);
-        panel.setBackgroundColor(PANEL_BASE_COLOR);
-        tvPanelTekst.setTextColor(Color.WHITE);
+        tvPanelTekst.setTextColor(kolorTekstuPanelu);
 
         // Tylko tło: przezroczyste staje się samo tło,
         // a tekst i przycisk pozostają w pełni widoczne.
         if (radioGroup.getCheckedRadioButtonId() == R.id.rbTlo) {
-            panel.setBackgroundColor(ColorUtils.setAlphaComponent(PANEL_BASE_COLOR, alpha));
+            panel.setBackgroundColor(ColorUtils.setAlphaComponent(kolorPanelu, alpha));
         }
 
         // Tylko tekst: zmieniamy przezroczystość samego napisu.
         else if (radioGroup.getCheckedRadioButtonId() == R.id.rbTekst) {
-            tvPanelTekst.setTextColor(ColorUtils.setAlphaComponent(Color.WHITE, alpha));
+            tvPanelTekst.setTextColor(ColorUtils.setAlphaComponent(kolorTekstuPanelu, alpha));
         }
 
         // Cały panel: przezroczyste staje się wszystko w panelu,
